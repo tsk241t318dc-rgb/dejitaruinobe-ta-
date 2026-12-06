@@ -1,1 +1,3353 @@
+<!DOCTYPE html>
 
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>福井グルメAI|福井県の飲食店おすすめ</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+
+        -apple-system,
+
+        BlinkMacSystemFont,
+
+        "Hiragino Kaku Gothic ProN",
+
+        "Yu Gothic",
+
+        sans-serif;
+
+    color: #222;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fff7ed 0%,
+
+            #fff1f2 50%,
+
+            #fefce8 100%
+
+        );
+
+    min-height: 100vh;
+
+}
+
+/* =========================
+
+   Header
+
+========================= */
+
+.header {
+
+    color: white;
+
+    padding: 55px 20px 70px;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #be123c,
+
+            #e11d48,
+
+            #f97316
+
+        );
+
+}
+
+.logo {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+}
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 38px;
+
+}
+
+.header p {
+
+    margin: 14px auto 0;
+
+    max-width: 650px;
+
+    line-height: 1.8;
+
+}
+
+/* =========================
+
+   Container
+
+========================= */
+
+.container {
+
+    width: 92%;
+
+    max-width: 900px;
+
+    margin: -35px auto 70px;
+
+}
+
+/* =========================
+
+   Card
+
+========================= */
+
+.card {
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 30px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+
+}
+
+/* =========================
+
+   AI Chat
+
+========================= */
+
+.ai-chat {
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fff1f2,
+
+            #fff7ed
+
+        );
+
+    border: 1px solid #fecdd3;
+
+}
+
+.ai-label {
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    margin-bottom: 10px;
+
+}
+
+.ai-chat textarea {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    resize: vertical;
+
+    border: 2px solid #fecdd3;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    outline: none;
+
+}
+
+.ai-chat textarea:focus {
+
+    border-color: #e11d48;
+
+}
+
+.example {
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+/* =========================
+
+   Questions
+
+========================= */
+
+.question {
+
+    margin-bottom: 32px;
+
+}
+
+.question h2 {
+
+    font-size: 19px;
+
+    margin-bottom: 14px;
+
+}
+
+.options {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+}
+
+.option {
+
+    border: 2px solid #eee;
+
+    border-radius: 14px;
+
+    padding: 15px 10px;
+
+    text-align: center;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.option:hover {
+
+    border-color: #fb7185;
+
+    background: #fff1f2;
+
+}
+
+.option.selected {
+
+    border-color: #e11d48;
+
+    background: #ffe4e6;
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    transform: translateY(-2px);
+
+}
+
+/* =========================
+
+   Buttons
+
+========================= */
+
+.main-button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 16px;
+
+    padding: 18px;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #e11d48,
+
+            #f43f5e
+
+        );
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(225,29,72,0.25);
+
+    transition: 0.2s;
+
+}
+
+.main-button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.reset {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    background: #666;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+/* =========================
+
+   Result
+
+========================= */
+
+#result {
+
+    display: none;
+
+}
+
+.ai-result {
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fdf2f8,
+
+            #fff7ed
+
+        );
+
+    border: 1px solid #fecdd3;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.ai-result-title {
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+.ai-result-text {
+
+    line-height: 1.9;
+
+}
+
+.result-count {
+
+    color: #666;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+
+}
+
+/* =========================
+
+   Restaurant
+
+========================= */
+
+.restaurant {
+
+    border: 1px solid #eee;
+
+    border-radius: 20px;
+
+    padding: 22px;
+
+    margin-bottom: 16px;
+
+    transition: 0.2s;
+
+}
+
+.restaurant:hover {
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+    transform: translateY(-2px);
+
+}
+
+.rank {
+
+    color: #e11d48;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+.restaurant h3 {
+
+    font-size: 22px;
+
+    margin: 6px 0 10px;
+
+}
+
+.restaurant-description {
+
+    color: #555;
+
+    line-height: 1.7;
+
+}
+
+/* =========================
+
+   Tags
+
+========================= */
+
+.tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin: 12px 0;
+
+}
+
+.tag {
+
+    background: #fff1f2;
+
+    color: #be123c;
+
+    border-radius: 30px;
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+
+}
+
+/* =========================
+
+   AI Reason
+
+========================= */
+
+.reason {
+
+    background: #fff7ed;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    margin-top: 15px;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+
+}
+
+.reason strong {
+
+    color: #c2410c;
+
+}
+
+/* =========================
+
+   Match
+
+========================= */
+
+.match {
+
+    display: inline-block;
+
+    margin-top: 5px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+/* =========================
+
+   Map
+
+========================= */
+
+.map-button {
+
+    display: block;
+
+    margin-top: 13px;
+
+    padding: 13px;
+
+    border-radius: 12px;
+
+    background: #222;
+
+    color: white;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+.map-button:hover {
+
+    background: #000;
+
+}
+
+/* =========================
+
+   Loading
+
+========================= */
+
+.loading {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.spinner {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 5px solid #ffe4e6;
+
+    border-top-color: #e11d48;
+
+    border-radius: 50%;
+
+    margin: 0 auto 15px;
+
+    animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+/* =========================
+
+   Footer
+
+========================= */
+
+.footer {
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 12px;
+
+    padding: 20px;
+
+}
+
+/* =========================
+
+   Mobile
+
+========================= */
+
+@media(max-width:600px) {
+
+    .header {
+
+        padding: 40px 20px 60px;
+
+    }
+
+    .header h1 {
+
+        font-size: 29px;
+
+    }
+
+    .logo {
+
+        font-size: 35px;
+
+    }
+
+    .card {
+
+        padding: 21px;
+
+    }
+
+    .options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .restaurant h3 {
+
+        font-size: 20px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">🍜🤖</div>
+
+    <h1>福井グルメAI</h1>
+
+    <p>
+
+        あなたの好みを分析して、
+
+        福井県内からぴったりの飲食店をおすすめします。
+
+    </p>
+
+</header>
+
+<div class="container">
+
+<!-- =========================
+
+     AI Chat
+
+========================= -->
+
+<div class="card ai-chat">
+
+    <div class="ai-label">
+
+        🤖 AIに直接相談
+
+    </div>
+
+    <textarea
+
+        id="freeText"
+
+        placeholder="例:彼女と福井駅周辺でデートしたい。福井らしい海鮮が食べられて、2人で1万円以内のお店がいい。"></textarea>
+
+    <p class="example">
+
+        💡 「誰と」「何を食べたい」「予算」「場所」
+
+        「雰囲気」などを書くだけでもOK。
+
+    </p>
+
+</div>
+
+<!-- =========================
+
+     Quiz
+
+========================= -->
+
+<div class="card" id="quiz">
+
+    <div class="question">
+
+        <h2>① 何を食べたい?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="food" data-value="越前おろしそば">
+
+                🍜 越前おろしそば
+
+            </div>
+
+            <div class="option" data-question="food" data-value="ソースカツ丼">
+
+                🥩 ソースカツ丼
+
+            </div>
+
+            <div class="option" data-question="food" data-value="海鮮">
+
+                🐟 海鮮
+
+            </div>
+
+            <div class="option" data-question="food" data-value="越前ガニ">
+
+                🦀 越前ガニ
+
+            </div>
+
+            <div class="option" data-question="food" data-value="寿司">
+
+                🍣 寿司
+
+            </div>
+
+            <div class="option" data-question="food" data-value="焼き鳥">
+
+                🍗 焼き鳥
+
+            </div>
+
+            <div class="option" data-question="food" data-value="ボルガライス">
+
+                🍳 ボルガライス
+
+            </div>
+
+            <div class="option" data-question="food" data-value="なんでも">
+
+                🤖 AIにおまかせ
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="question">
+
+        <h2>② 誰と行く?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="person" data-value="一人">
+
+                🧑 一人
+
+            </div>
+
+            <div class="option" data-question="person" data-value="デート">
+
+                ❤️ デート
+
+            </div>
+
+            <div class="option" data-question="person" data-value="友達">
+
+                👥 友達
+
+            </div>
+
+            <div class="option" data-question="person" data-value="家族">
+
+                👨‍👩‍👧 家族
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="question">
+
+        <h2>③ 1人あたりの予算は?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="budget" data-value="1000">
+
+                💰 ~1,000円
+
+            </div>
+
+            <div class="option" data-question="budget" data-value="2000">
+
+                💰 ~2,000円
+
+            </div>
+
+            <div class="option" data-question="budget" data-value="5000">
+
+                💰 ~5,000円
+
+            </div>
+
+            <div class="option" data-question="budget" data-value="10000">
+
+                💎 ~10,000円
+
+            </div>
+
+            <div class="option" data-question="budget" data-value="30000">
+
+                👑 10,000円以上
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="question">
+
+        <h2>④ どのエリア?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="area" data-value="福井駅">
+
+                🚉 福井駅周辺
+
+            </div>
+
+            <div class="option" data-question="area" data-value="福井市">
+
+                🏙 福井市
+
+            </div>
+
+            <div class="option" data-question="area" data-value="坂井市">
+
+                🌊 坂井市・三国
+
+            </div>
+
+            <div class="option" data-question="area" data-value="越前市">
+
+                🏯 越前市
+
+            </div>
+
+            <div class="option" data-question="area" data-value="敦賀市">
+
+                🌊 敦賀市
+
+            </div>
+
+            <div class="option" data-question="area" data-value="どこでも">
+
+                🚗 福井県内ならどこでも
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="question">
+
+        <h2>⑤ どんな雰囲気?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="mood" data-value="気軽">
+
+                😊 気軽
+
+            </div>
+
+            <div class="option" data-question="mood" data-value="おしゃれ">
+
+                ✨ おしゃれ
+
+            </div>
+
+            <div class="option" data-question="mood" data-value="落ち着いた">
+
+                🌿 落ち着いた
+
+            </div>
+
+            <div class="option" data-question="mood" data-value="にぎやか">
+
+                🎉 にぎやか
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="question">
+
+        <h2>⑥ 福井らしさは?</h2>
+
+        <div class="options">
+
+            <div class="option" data-question="fukui" data-value="強く">
+
+                🔥 福井名物を最優先
+
+            </div>
+
+            <div class="option" data-question="fukui" data-value="できれば">
+
+                👍 できれば福井名物
+
+            </div>
+
+            <div class="option" data-question="fukui" data-value="不要">
+
+                🤔 普通のお店でもOK
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="main-button" onclick="startAI()">
+
+        🤖 この条件でおすすめを見る
+
+    </button>
+
+</div>
+
+<!-- =========================
+
+     Loading
+
+========================= -->
+
+<div class="card loading" id="loading">
+
+    <div class="spinner"></div>
+
+    <strong>
+
+        AIが福井県のお店を分析中...
+
+    </strong>
+
+    <p>
+
+        あなたの条件と店舗情報を照合しています。
+
+    </p>
+
+</div>
+
+<!-- =========================
+
+     Result
+
+========================= -->
+
+<div class="card" id="result">
+
+    <h2>🎉 AIのおすすめ</h2>
+
+    <div class="ai-result">
+
+        <div class="ai-result-title">
+
+            🤖 AI分析結果
+
+        </div>
+
+        <div class="ai-result-text" id="aiMessage"></div>
+
+    </div>
+
+    <div class="result-count" id="resultCount"></div>
+
+    <div id="restaurantList"></div>
+
+    <button class="reset" onclick="resetApp()">
+
+        もう一度探す
+
+    </button>
+
+</div>
+
+</div>
+
+<footer class="footer">
+
+    福井グルメAI Prototype
+
+    <br>
+
+    ※店舗情報・営業時間・価格などは来店前に公式情報をご確認ください。
+
+</footer>
+
+<script>
+
+/* =========================================
+
+   回答
+
+========================================= */
+
+const answers = {
+
+    food: null,
+
+    person: null,
+
+    budget: null,
+
+    area: null,
+
+    mood: null,
+
+    fukui: null
+
+};
+
+/* =========================================
+
+   選択処理
+
+========================================= */
+
+document.querySelectorAll(".option").forEach(option => {
+
+    option.addEventListener("click", function() {
+
+        const question = this.dataset.question;
+
+        const value = this.dataset.value;
+
+        answers[question] = value;
+
+        document
+
+            .querySelectorAll(`[data-question="${question}"]`)
+
+            .forEach(el => {
+
+                el.classList.remove("selected");
+
+            });
+
+        this.classList.add("selected");
+
+    });
+
+});
+
+/* =========================================
+
+   店舗データ 50軒
+
+========================================= */
+
+const restaurants = [
+
+/* ===== 福井駅 ===== */
+
+{
+
+    name: "福そば",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "福井駅前で越前そばなどを楽しめる候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=福そば+福井駅"
+
+},
+
+{
+
+    name: "福井市観光物産館 福福茶屋",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: [
+
+        "越前おろしそば",
+
+        "ソースカツ丼",
+
+        "海鮮",
+
+        "越前ガニ"
+
+    ],
+
+    budget: 3000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "福井名物を幅広く味わえる福井駅周辺の候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=福福茶屋+福井"
+
+},
+
+{
+
+    name: "おそばだうどんだ越前",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽"],
+
+    fukui: 10,
+
+    description: "福井駅周辺でそばや福井名物を気軽に楽しめる候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=おそばだうどんだ越前+福井"
+
+},
+
+{
+
+    name: "熟成とんかつ 天膳 ハピリン店",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["ソースカツ丼"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽"],
+
+    fukui: 9,
+
+    description: "福井駅直結のハピリン内でとんかつやソースカツ丼を楽しめる候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=熟成とんかつ+天膳+ハピリン店"
+
+},
+
+{
+
+    name: "蟹と海鮮ぼんた くるふ福井駅前店",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 6000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "福井駅前で蟹や海鮮を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=蟹と海鮮ぼんた+くるふ福井駅前店"
+
+},
+
+{
+
+    name: "魚河岸直営いけす海鮮 ろ組",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["海鮮", "寿司"],
+
+    budget: 6000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "福井駅周辺で魚介料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=魚河岸直営いけす海鮮+ろ組"
+
+},
+
+{
+
+    name: "やきとりの名門 秋吉 福井駅前店",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["焼き鳥"],
+
+    budget: 3000,
+
+    people: ["一人", "友達"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 8,
+
+    description: "福井で焼き鳥を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=秋吉+福井駅前店"
+
+},
+
+{
+
+    name: "味美家",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["海鮮", "越前おろしそば", "ソースカツ丼"],
+
+    budget: 4000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 9,
+
+    description: "福井駅周辺で郷土料理などを楽しめる候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=味美家+福井駅"
+
+},
+
+{
+
+    name: "や台ずし 福井駅前町",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["寿司", "海鮮"],
+
+    budget: 4000,
+
+    people: ["友達", "家族"],
+
+    moods: ["にぎやか", "気軽"],
+
+    fukui: 6,
+
+    description: "福井駅周辺で寿司や海鮮を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=や台ずし+福井駅前町"
+
+},
+
+{
+
+    name: "翠翔 福井駅前店",
+
+    area: "福井駅",
+
+    station: true,
+
+    foods: ["焼き鳥"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "にぎやか"],
+
+    fukui: 7,
+
+    description: "福井駅前で地鶏料理などを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=翠翔+福井駅前店"
+
+},
+
+/* ===== 福井市 ===== */
+
+{
+
+    name: "ヨーロッパ軒 総本店",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["ソースカツ丼"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 10,
+
+    description: "福井名物ソースカツ丼を代表する老舗。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=ヨーロッパ軒+総本店"
+
+},
+
+{
+
+    name: "笏谷そば",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["落ち着いた", "気軽"],
+
+    fukui: 10,
+
+    description: "福井市で越前そばを味わいたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=笏谷そば+福井"
+
+},
+
+{
+
+    name: "蕎麦 やすたけ",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 10,
+
+    description: "福井市で手打ちそばを楽しみたい人向けの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=蕎麦+やすたけ+福井"
+
+},
+
+{
+
+    name: "手打ち蕎麦 ふじ田や",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 2500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 10,
+
+    description: "手打ちそばや福井名物を楽しめる候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=手打ち蕎麦+ふじ田や+福井"
+
+},
+
+{
+
+    name: "福の井 一乃松",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮", "寿司"],
+
+    budget: 10000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "落ち着いた雰囲気で特別な食事を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=福の井+一乃松"
+
+},
+
+{
+
+    name: "寿司政",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["寿司", "海鮮"],
+
+    budget: 8000,
+
+    people: ["デート", "家族"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 8,
+
+    description: "寿司や海鮮を落ち着いた雰囲気で楽しみたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=寿司政+福井"
+
+},
+
+{
+
+    name: "くずし割烹 ぼんた",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 6000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 8,
+
+    description: "福井の食材を使った料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=くずし割烹+ぼんた+福井"
+
+},
+
+{
+
+    name: "旬彩ダイニング 拓",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 7,
+
+    description: "落ち着いた雰囲気で海鮮料理を楽しみたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=旬彩ダイニング+拓+福井"
+
+},
+
+{
+
+    name: "とんかつ・そば処 かつ義",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["ソースカツ丼", "越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽"],
+
+    fukui: 8,
+
+    description: "福井名物のカツとそばを気軽に食べたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=とんかつ+そば処+かつ義+福井"
+
+},
+
+{
+
+    name: "越前そば 佐佳枝亭",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "越前そばと福井名物を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=越前そば+佐佳枝亭+福井"
+
+},
+
+{
+
+    name: "ふくしん",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["ソースカツ丼"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 9,
+
+    description: "福井市でソースカツ丼を食べたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=ふくしん+福井"
+
+},
+
+{
+
+    name: "亀蔵",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["落ち着いた", "気軽"],
+
+    fukui: 9,
+
+    description: "福井市でそばを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=亀蔵+福井"
+
+},
+
+{
+
+    name: "えんの樹",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮", "ソースカツ丼", "越前おろしそば"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["落ち着いた", "にぎやか"],
+
+    fukui: 8,
+
+    description: "地元料理や魚料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=えんの樹+福井"
+
+},
+
+/* ===== 坂井市・三国 ===== */
+
+{
+
+    name: "海鮮処 三国港",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["寿司", "海鮮"],
+
+    budget: 3000,
+
+    people: ["一人", "デート", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "三国港周辺で地魚や寿司を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=海鮮処+三国港"
+
+},
+
+{
+
+    name: "そば処 あおき",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "越前そばやソースカツ丼を楽しみたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=そば処+あおき+坂井市"
+
+},
+
+{
+
+    name: "越前蟹の坊",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 10000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "三国エリアで蟹や海鮮を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=越前蟹の坊"
+
+},
+
+{
+
+    name: "盛安",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前おろしそば", "ソースカツ丼"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "三国エリアでそばやソースカツ丼を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=盛安+三国"
+
+},
+
+{
+
+    name: "川喜",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 30000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "三国エリアで蟹料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=川喜+三国"
+
+},
+
+{
+
+    name: "望洋樓",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 30000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "三国港周辺で特別な海鮮料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=望洋樓+三国"
+
+},
+
+{
+
+    name: "やまに水産",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 10000,
+
+    people: ["デート", "家族", "友達"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 10,
+
+    description: "東尋坊周辺で海鮮や蟹を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=やまに水産+東尋坊"
+
+},
+
+{
+
+    name: "海のレストラン おおとく",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "三国エリアで海を眺めながら海の幸を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=海のレストラン+おおとく"
+
+},
+
+{
+
+    name: "みくに隠居処",
+
+    area: "坂井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "三国の食材を使った料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=みくに隠居処"
+
+},
+
+/* ===== 越前市 ===== */
+
+{
+
+    name: "ヨコガワ分店",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 10,
+
+    description: "越前市のご当地グルメ、ボルガライスの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=ヨコガワ分店+越前市"
+
+},
+
+{
+
+    name: "御清水庵",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["越前おろしそば"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "越前市で越前おろしそばを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=御清水庵+越前市"
+
+},
+
+{
+
+    name: "そば蔵 谷川",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 10,
+
+    description: "越前市でそばをしっかり味わいたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=そば蔵+谷川+越前市"
+
+},
+
+{
+
+    name: "越前めん処 江戸屋",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス", "越前おろしそば"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "越前市でボルガライスとそばを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=越前めん処+江戸屋"
+
+},
+
+{
+
+    name: "ジャムハウス",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 10,
+
+    description: "ボルガライス発祥店の一つとして紹介されている候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=ジャムハウス+越前市"
+
+},
+
+{
+
+    name: "リスボン・エイト",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 10,
+
+    description: "ボリュームのあるボルガライスを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=リスボン・エイト+越前市"
+
+},
+
+{
+
+    name: "越前そばと珈琲 HAMA庵",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス", "越前おろしそば"],
+
+    budget: 2500,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "ボルガライスやそばをカフェ風の空間で楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=越前そばと珈琲+HAMA庵"
+
+},
+
+{
+
+    name: "とんかつ味処 くら",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ソースカツ丼"],
+
+    budget: 2000,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽"],
+
+    fukui: 9,
+
+    description: "ソースカツ丼やとんかつを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=とんかつ味処+くら+越前市"
+
+},
+
+{
+
+    name: "てっぺい",
+
+    area: "越前市",
+
+    station: false,
+
+    foods: ["ボルガライス"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 9,
+
+    description: "越前市でボルガライスを探すときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=てっぺい+越前市"
+
+},
+
+/* ===== 敦賀 ===== */
+
+{
+
+    name: "日本海さかな街",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["海鮮", "寿司"],
+
+    budget: 3000,
+
+    people: ["一人", "デート", "友達", "家族"],
+
+    moods: ["にぎやか", "気軽"],
+
+    fukui: 9,
+
+    description: "敦賀で海鮮や寿司などを幅広く楽しみたい人向け。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=日本海さかな街+敦賀"
+
+},
+
+{
+
+    name: "まるさん屋 敦賀駅前",
+
+    area: "敦賀市",
+
+    station: true,
+
+    foods: ["海鮮", "寿司"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 8,
+
+    description: "敦賀駅周辺で海鮮料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=まるさん屋+敦賀駅前"
+
+},
+
+{
+
+    name: "魚三",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["海鮮", "寿司"],
+
+    budget: 5000,
+
+    people: ["デート", "友達", "家族"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 9,
+
+    description: "敦賀の海鮮を味わいたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=魚三+敦賀"
+
+},
+
+{
+
+    name: "大衆割烹 善甚",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["友達", "家族", "デート"],
+
+    moods: ["落ち着いた", "にぎやか"],
+
+    fukui: 8,
+
+    description: "敦賀で魚料理や地元料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=大衆割烹+善甚+敦賀"
+
+},
+
+{
+
+    name: "敦賀魚河岸海鮮丼 うお吟",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 3000,
+
+    people: ["一人", "デート", "友達", "家族"],
+
+    moods: ["気軽", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "敦賀で海鮮丼を食べたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=敦賀魚河岸海鮮丼+うお吟"
+
+},
+
+{
+
+    name: "敦賀 海食 うお貞",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["海鮮", "越前ガニ"],
+
+    budget: 7000,
+
+    people: ["デート", "家族"],
+
+    moods: ["落ち着いた", "おしゃれ"],
+
+    fukui: 10,
+
+    description: "敦賀で海の幸や蟹料理を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=敦賀+海食+うお貞"
+
+},
+
+{
+
+    name: "中華そば 一力",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["なんでも"],
+
+    budget: 1500,
+
+    people: ["一人", "友達", "家族"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 8,
+
+    description: "敦賀のご当地グルメとして知られる中華そばを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=中華そば+一力+敦賀"
+
+},
+
+{
+
+    name: "池田屋ごんちゃん",
+
+    area: "敦賀市",
+
+    station: false,
+
+    foods: ["なんでも"],
+
+    budget: 1500,
+
+    people: ["一人", "友達"],
+
+    moods: ["気軽", "にぎやか"],
+
+    fukui: 8,
+
+    description: "敦賀でご当地ラーメン系の食事を探すときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=池田屋ごんちゃん+敦賀"
+
+},
+
+/* ===== その他の福井県内 ===== */
+
+{
+
+    name: "越前がに・旬のお料理 らでん",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["越前ガニ", "海鮮"],
+
+    budget: 10000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 10,
+
+    description: "越前がにや旬の魚介、福井野菜などを楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=越前がに+旬のお料理+らでん"
+
+},
+
+{
+
+    name: "魚と地酒 たら福",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["友達", "デート", "家族"],
+
+    moods: ["にぎやか", "落ち着いた"],
+
+    fukui: 8,
+
+    description: "魚料理と地酒を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=魚と地酒+たら福+福井"
+
+},
+
+{
+
+    name: "ANTIQUE",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["海鮮"],
+
+    budget: 5000,
+
+    people: ["デート", "友達"],
+
+    moods: ["おしゃれ"],
+
+    fukui: 7,
+
+    description: "福井の食材を使った料理をカジュアルに楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=ANTIQUE+福井"
+
+},
+
+{
+
+    name: "割烹寿し おとり",
+
+    area: "美浜町",
+
+    station: false,
+
+    foods: ["寿司", "海鮮"],
+
+    budget: 5000,
+
+    people: ["デート", "家族", "友達"],
+
+    moods: ["落ち着いた"],
+
+    fukui: 9,
+
+    description: "海鮮丼や寿司など地元食材を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=割烹寿し+おとり+美浜町"
+
+},
+
+{
+
+    name: "鮨 十兵衛",
+
+    area: "福井市",
+
+    station: false,
+
+    foods: ["寿司", "海鮮"],
+
+    budget: 20000,
+
+    people: ["デート", "家族"],
+
+    moods: ["おしゃれ", "落ち着いた"],
+
+    fukui: 9,
+
+    description: "特別な日に寿司を楽しみたいときの候補。",
+
+    map: "https://www.google.com/maps/search/?api=1&query=鮨+十兵衛+福井"
+
+}
+
+];
+
+/* =========================================
+
+   自由入力解析
+
+========================================= */
+
+function analyzeFreeText(text) {
+
+    if (!text) return;
+
+    const t = text.toLowerCase();
+
+    /* 食べ物 */
+
+    if (
+
+        t.includes("そば") ||
+
+        t.includes("蕎麦") ||
+
+        t.includes("おろしそば")
+
+    ) {
+
+        answers.food = "越前おろしそば";
+
+    }
+
+    else if (
+
+        t.includes("ソースカツ") ||
+
+        t.includes("ソースかつ") ||
+
+        t.includes("カツ丼") ||
+
+        t.includes("かつ丼")
+
+    ) {
+
+        answers.food = "ソースカツ丼";
+
+    }
+
+    else if (
+
+        t.includes("海鮮") ||
+
+        t.includes("刺身") ||
+
+        t.includes("魚") ||
+
+        t.includes("海の幸")
+
+    ) {
+
+        answers.food = "海鮮";
+
+    }
+
+    else if (
+
+        t.includes("カニ") ||
+
+        t.includes("蟹") ||
+
+        t.includes("越前がに") ||
+
+        t.includes("越前ガニ")
+
+    ) {
+
+        answers.food = "越前ガニ";
+
+    }
+
+    else if (
+
+        t.includes("寿司") ||
+
+        t.includes("すし")
+
+    ) {
+
+        answers.food = "寿司";
+
+    }
+
+    else if (
+
+        t.includes("焼き鳥") ||
+
+        t.includes("やきとり")
+
+    ) {
+
+        answers.food = "焼き鳥";
+
+    }
+
+    else if (
+
+        t.includes("ボルガライス") ||
+
+        t.includes("ボルガ")
+
+    ) {
+
+        answers.food = "ボルガライス";
+
+    }
+
+    /* 誰と */
+
+    if (
+
+        t.includes("彼女") ||
+
+        t.includes("彼氏") ||
+
+        t.includes("デート") ||
+
+        t.includes("恋人")
+
+    ) {
+
+        answers.person = "デート";
+
+    }
+
+    else if (
+
+        t.includes("家族") ||
+
+        t.includes("子供") ||
+
+        t.includes("こども")
+
+    ) {
+
+        answers.person = "家族";
+
+    }
+
+    else if (
+
+        t.includes("友達") ||
+
+        t.includes("友人")
+
+    ) {
+
+        answers.person = "友達";
+
+    }
+
+    else if (
+
+        t.includes("一人") ||
+
+        t.includes("ひとり")
+
+    ) {
+
+        answers.person = "一人";
+
+    }
+
+    /* エリア */
+
+    if (
+
+        t.includes("福井駅") ||
+
+        t.includes("駅前")
+
+    ) {
+
+        answers.area = "福井駅";
+
+    }
+
+    else if (
+
+        t.includes("三国") ||
+
+        t.includes("坂井")
+
+    ) {
+
+        answers.area = "坂井市";
+
+    }
+
+    else if (
+
+        t.includes("越前市") ||
+
+        t.includes("武生")
+
+    ) {
+
+        answers.area = "越前市";
+
+    }
+
+    else if (
+
+        t.includes("敦賀")
+
+    ) {
+
+        answers.area = "敦賀市";
+
+    }
+
+    else if (
+
+        t.includes("福井市")
+
+    ) {
+
+        answers.area = "福井市";
+
+    }
+
+    /* 予算 */
+
+    if (
+
+        t.includes("1000円") ||
+
+        t.includes("千円")
+
+    ) {
+
+        answers.budget = "1000";
+
+    }
+
+    else if (
+
+        t.includes("2000円") ||
+
+        t.includes("2千円")
+
+    ) {
+
+        answers.budget = "2000";
+
+    }
+
+    else if (
+
+        t.includes("5000円") ||
+
+        t.includes("5千円")
+
+    ) {
+
+        answers.budget = "5000";
+
+    }
+
+    else if (
+
+        t.includes("10000円") ||
+
+        t.includes("1万円") ||
+
+        t.includes("一万円")
+
+    ) {
+
+        answers.budget = "10000";
+
+    }
+
+    else if (
+
+        t.includes("2万円") ||
+
+        t.includes("20000円") ||
+
+        t.includes("3万円") ||
+
+        t.includes("30000円")
+
+    ) {
+
+        answers.budget = "30000";
+
+    }
+
+    /* 雰囲気 */
+
+    if (
+
+        t.includes("おしゃれ") ||
+
+        t.includes("デート")
+
+    ) {
+
+        answers.mood = "おしゃれ";
+
+    }
+
+    else if (
+
+        t.includes("落ち着")
+
+    ) {
+
+        answers.mood = "落ち着いた";
+
+    }
+
+    else if (
+
+        t.includes("にぎやか") ||
+
+        t.includes("賑やか")
+
+    ) {
+
+        answers.mood = "にぎやか";
+
+    }
+
+    else if (
+
+        t.includes("気軽") ||
+
+        t.includes("カジュアル")
+
+    ) {
+
+        answers.mood = "気軽";
+
+    }
+
+    /* 福井らしさ */
+
+    if (
+
+        t.includes("福井らしい") ||
+
+        t.includes("福井名物") ||
+
+        t.includes("ご当地") ||
+
+        t.includes("福井の名物")
+
+    ) {
+
+        answers.fukui = "強く";
+
+    }
+
+}
+
+/* =========================================
+
+   AI開始
+
+========================================= */
+
+function startAI() {
+
+    const freeText =
+
+        document.getElementById("freeText").value.trim();
+
+    analyzeFreeText(freeText);
+
+    /* 未選択はおまかせ */
+
+    if (!answers.food) {
+
+        answers.food = "なんでも";
+
+    }
+
+    if (!answers.person) {
+
+        answers.person = "友達";
+
+    }
+
+    if (!answers.budget) {
+
+        answers.budget = "30000";
+
+    }
+
+    if (!answers.area) {
+
+        answers.area = "どこでも";
+
+    }
+
+    if (!answers.mood) {
+
+        answers.mood = "気軽";
+
+    }
+
+    if (!answers.fukui) {
+
+        answers.fukui = "できれば";
+
+    }
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(showResults, 700);
+
+}
+
+/* =========================================
+
+   スコアリング
+
+========================================= */
+
+function calculateScore(restaurant) {
+
+    let score = 0;
+
+    const reasons = [];
+
+    let foodMatched = false;
+
+    /* 料理 */
+
+    if (answers.food === "なんでも") {
+
+        score += 10;
+
+    } else if (
+
+        restaurant.foods.includes(answers.food)
+
+    ) {
+
+        score += 50;
+
+        foodMatched = true;
+
+        reasons.push(
+
+            `「${answers.food}」が食べられる`
+
+        );
+
+    } else {
+
+        score -= 15;
+
+    }
+
+    /* 予算 */
+
+    const budget = Number(answers.budget);
+
+    if (restaurant.budget <= budget) {
+
+        score += 15;
+
+        reasons.push("予算内に収まりやすい");
+
+    } else {
+
+        const over =
+
+            restaurant.budget - budget;
+
+        score -= Math.min(
+
+            20,
+
+            Math.ceil(over / 1000) * 3
+
+        );
+
+    }
+
+    /* 同行者 */
+
+    if (
+
+        restaurant.people.includes(answers.person)
+
+    ) {
+
+        score += 8;
+
+        reasons.push(
+
+            `${answers.person}で利用しやすい`
+
+        );
+
+    }
+
+    /* エリア */
+
+    if (answers.area === "どこでも") {
+
+        score += 5;
+
+    }
+
+    else if (
+
+        restaurant.area === answers.area
+
+    ) {
+
+        score += 18;
+
+        reasons.push("希望エリアと一致");
+
+    }
+
+    else {
+
+        score -= 3;
+
+    }
+
+    /* 福井駅 */
+
+    if (
+
+        answers.area === "福井駅" &&
+
+        restaurant.station
+
+    ) {
+
+        score += 12;
+
+        reasons.push("福井駅から利用しやすい");
+
+    }
+
+    /* 雰囲気 */
+
+    if (
+
+        restaurant.moods.includes(answers.mood)
+
+    ) {
+
+        score += 8;
+
+        reasons.push(
+
+            "希望する雰囲気に合う"
+
+        );
+
+    }
+
+    /* 福井らしさ */
+
+    if (answers.fukui === "強く") {
+
+        score += restaurant.fukui * 1.5;
+
+        reasons.push("福井らしさが高い");
+
+    }
+
+    else if (answers.fukui === "できれば") {
+
+        score += restaurant.fukui * 0.5;
+
+    }
+
+    return {
+
+        ...restaurant,
+
+        score,
+
+        reasons,
+
+        foodMatched
+
+    };
+
+}
+
+/* =========================================
+
+   AI推薦
+
+========================================= */
+
+function showResults() {
+
+    const scored =
+
+        restaurants.map(calculateScore);
+
+    /* 
+
+       食べたい料理が一致する店を優先。
+
+       その中で総合スコア順。
+
+    */
+
+    scored.sort((a, b) => {
+
+        if (
+
+            a.foodMatched !== b.foodMatched
+
+        ) {
+
+            return (
+
+                Number(b.foodMatched) -
+
+                Number(a.foodMatched)
+
+            );
+
+        }
+
+        return b.score - a.score;
+
+    });
+
+    /* 最大10店舗 */
+
+    const top = scored.slice(0, 10);
+
+    /* AIメッセージ */
+
+    let aiText = "";
+
+    if (answers.food === "なんでも") {
+
+        aiText =
+
+            "食べたい料理を指定せず、予算・エリア・同行者・雰囲気・福井らしさを総合的に分析しました。";
+
+    } else {
+
+        aiText =
+
+            `「${answers.food}」を最優先にして、`;
+
+        aiText +=
+
+            `${answers.person}で利用しやすく、`;
+
+        aiText +=
+
+            `1人${Number(answers.budget).toLocaleString()}円を基準に、`;
+
+        aiText +=
+
+            "エリア・雰囲気・福井らしさを総合的に分析しました。";
+
+    }
+
+    if (
+
+        top.some(r => r.foodMatched)
+
+    ) {
+
+        aiText +=
+
+            ` 「${answers.food}」を食べられる店舗を優先して表示しています。`;
+
+    }
+
+    document.getElementById("aiMessage").textContent =
+
+        aiText;
+
+    document.getElementById("resultCount").textContent =
+
+        `${top.length}店舗を表示しています。`;
+
+    /* 店舗表示 */
+
+    const list =
+
+        document.getElementById("restaurantList");
+
+    list.innerHTML = "";
+
+    top.forEach((restaurant, index) => {
+
+        const div =
+
+            document.createElement("div");
+
+        div.className = "restaurant";
+
+        const reason =
+
+            restaurant.reasons.length > 0
+
+            ? restaurant.reasons.join("・")
+
+            : "あなたの条件を総合的に考慮して選びました";
+
+        const foodBadge =
+
+            restaurant.foodMatched
+
+            ? `
+
+                <span class="match">
+
+                    ✓ ${answers.food}対応
+
+                </span>
+
+              `
+
+            : "";
+
+        div.innerHTML = `
+
+            <div class="rank">
+
+                🏆 ${index + 1}位
+
+            </div>
+
+            <h3>
+
+                ${restaurant.name}
+
+            </h3>
+
+            ${foodBadge}
+
+            <div class="tags">
+
+                <span class="tag">
+
+                    📍 ${restaurant.area}
+
+                </span>
+
+                <span class="tag">
+
+                    🍽 ${restaurant.foods.join("・")}
+
+                </span>
+
+                <span class="tag">
+
+                    💰 約${restaurant.budget.toLocaleString()}円~
+
+                </span>
+
+            </div>
+
+            <p class="restaurant-description">
+
+                ${restaurant.description}
+
+            </p>
+
+            <div class="reason">
+
+                🤖
+
+                <strong>
+
+                    AIのおすすめ理由
+
+                </strong>
+
+                <br><br>
+
+                ${reason}
+
+            </div>
+
+            <a
+
+                class="map-button"
+
+                href="${restaurant.map}"
+
+                target="_blank"
+
+                rel="noopener noreferrer">
+
+                📍 Google Mapsで店舗を見る
+
+            </a>
+
+        `;
+
+        list.appendChild(div);
+
+    });
+
+    document.getElementById("loading").style.display =
+
+        "none";
+
+    document.getElementById("result").style.display =
+
+        "block";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* =========================================
+
+   リセット
+
+========================================= */
+
+function resetApp() {
+
+    Object.keys(answers).forEach(key => {
+
+        answers[key] = null;
+
+    });
+
+    document
+
+        .querySelectorAll(".option")
+
+        .forEach(option => {
+
+            option.classList.remove("selected");
+
+        });
+
+    document.getElementById("freeText").value = "";
+
+    document.getElementById("result").style.display =
+
+        "none";
+
+    document.getElementById("loading").style.display =
+
+        "none";
+
+    document.getElementById("quiz").style.display =
+
+        "block";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
