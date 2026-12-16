@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>福井グルメAI|福井県の飲食店おすすめ</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+
+        -apple-system,
+
+        BlinkMacSystemFont,
+
+        "Hiragino Kaku Gothic ProN",
+
+        "Yu Gothic",
+
+        sans-serif;
+
+    color: #222;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fff7ed 0%,
+
+            #fff1f2 50%,
+
+            #fefce8 100%
+
+        );
+
+    min-height: 100vh;
+
+}
+
+/* =========================
+
+   Header
+
+========================= */
+
+.header {
+
+    color: white;
+
+    padding: 55px 20px 70px;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #be123c,
+
+            #e11d48,
+
+            #f97316
+
+        );
+
+}
+
+.logo {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+}
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 38px;
+
+}
+
+.header p {
+
+    margin: 14px auto 0;
+
+    max-width: 650px;
+
+    line-height: 1.8;
+
+}
+
+/* =========================
+
+   Container
+
+========================= */
+
+.container {
+
+    width: 92%;
+
+    max-width: 900px;
+
+    margin: -35px auto 70px;
+
+}
+
+/* =========================
+
+   Card
+
+========================= */
+
+.card {
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 30px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+
+}
+
+/* =========================
+
+   AI Chat
+
+========================= */
+
+.ai-chat {
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fff1f2,
+
+            #fff7ed
+
+        );
+
+    border: 1px solid #fecdd3;
+
+}
+
+.ai-label {
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    font-size: 15px;
+
+    margin-bottom: 10px;
+
+}
+
+.ai-chat textarea {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    resize: vertical;
+
+    border: 2px solid #fecdd3;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    outline: none;
+
+}
+
+.ai-chat textarea:focus {
+
+    border-color: #e11d48;
+
+}
+
+.example {
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+/* =========================
+
+   Questions
+
+========================= */
+
+.question {
+
+    margin-bottom: 32px;
+
+}
+
+.question h2 {
+
+    font-size: 19px;
+
+    margin-bottom: 14px;
+
+}
+
+.options {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+}
+
+.option {
+
+    border: 2px solid #eee;
+
+    border-radius: 14px;
+
+    padding: 15px 10px;
+
+    text-align: center;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+.option:hover {
+
+    border-color: #fb7185;
+
+    background: #fff1f2;
+
+}
+
+.option.selected {
+
+    border-color: #e11d48;
+
+    background: #ffe4e6;
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    transform: translateY(-2px);
+
+}
+
+/* =========================
+
+   Buttons
+
+========================= */
+
+.main-button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 16px;
+
+    padding: 18px;
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #e11d48,
+
+            #f43f5e
+
+        );
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(225,29,72,0.25);
+
+    transition: 0.2s;
+
+}
+
+.main-button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.reset {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    background: #666;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+/* =========================
+
+   Result
+
+========================= */
+
+#result {
+
+    display: none;
+
+}
+
+.ai-result {
+
+    background:
+
+        linear-gradient(
+
+            135deg,
+
+            #fdf2f8,
+
+            #fff7ed
+
+        );
+
+    border: 1px solid #fecdd3;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.ai-result-title {
+
+    color: #be123c;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+.ai-result-text {
+
+    line-height: 1.9;
+
+}
+
+.result-count {
+
+    color: #666;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+
+}
+
+/* =========================
+
+   Restaurant
+
+========================= */
+
+.restaurant {
+
+    border: 1px solid #eee;
+
+    border-radius: 20px;
+
+    padding: 22px;
+
+    margin-bottom: 16px;
+
+    transition: 0.2s;
+
+}
+
+.restaurant:hover {
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+    transform: translateY(-2px);
+
+}
+
+.rank {
+
+    color: #e11d48;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+.restaurant h3 {
+
+    font-size: 22px;
+
+    margin: 6px 0 10px;
+
+}
+
+.restaurant-description {
+
+    color: #555;
+
+    line-height: 1.7;
+
+}
+
+/* =========================
+
+   Tags
+
+========================= */
+
+.tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin: 12px 0;
+
+}
+
+.tag {
+
+    background: #fff1f2;
+
+    color: #be123c;
+
+    border-radius: 30px;
+
+    padding: 6px 10px;
+
+    font-size: 12px;
+
+}
+
+/* =========================
+
+   AI Reason
+
+========================= */
+
+.reason {
+
+    background: #fff7ed;
+
+    border-radius: 14px;
+
+    padding: 15px;
+
+    margin-top: 15px;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+
+}
+
+.reason strong {
+
+    color: #c2410c;
+
+}
+
+/* =========================
+
+   Match
+
+========================= */
+
+.match {
+
+    display: inline-block;
+
+    margin-top: 5px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+/* =========================
+
+   Map
+
+========================= */
+
+.map-button {
+
+    display: block;
+
+    margin-top: 13px;
+
+    padding: 13px;
+
+    border-radius: 12px;
+
+    background: #222;
+
+    color: white;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+.map-button:hover {
+
+    background: #000;
+
+}
+
+/* =========================
+
+   Loading
+
+========================= */
+
+.loading {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+.spinner {
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 5px solid #ffe4e6;
+
+    border-top-color: #e11d48;
+
+    border-radius: 50%;
+
+    margin: 0 auto 15px;
+
+    animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+/* =========================
+
+   Footer
+
+========================= */
+
+.footer {
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 12px;
+
+    padding: 20px;
+
+}
+
+/* =========================
+
+   Mobile
+
+========================= */
+
+@media(max-width:600px) {
+
+    .header {
+
+        padding: 40px 20px 60px;
+
+    }
+
+    .header h1 {
+
+        font-size: 29px;
+
+    }
+
+    .logo {
+
+        font-size: 35px;
+
+    }
+
+    .card {
+
+        padding: 21px;
+
+    }
+
+    .options {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .restaurant h3 {
+
+        font-size: 20px;
+
+    }
+
+}
